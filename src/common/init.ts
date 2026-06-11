@@ -104,6 +104,11 @@ globalThis.settings = {
     amneziaNoiseCount: 5,
     amneziaNoiseSizeMin: 50,
     amneziaNoiseSizeMax: 100,
+    telegramBotToken: "",
+    telegramAdminId: "",
+    cfAccountId: "",
+    cfApiToken: "",
+    cfWorkerName: "",
     customSubs: [],
     customConfigs: [],
     panelVersion: __VERSION__
