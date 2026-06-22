@@ -226,7 +226,7 @@ function generateSubUrl(path, app, tag, singboxType) {
     app && url.searchParams.append('app', app);
 
     if (tag) {
-        url.hash = `💦 BPB ${tag}`;
+        url.hash = `Apaser Network${tag}`;
     }
 
     return singboxType
