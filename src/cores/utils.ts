@@ -56,7 +56,7 @@ export async function getConfigAddresses(isFragment: boolean): Promise<string[]>
     const { ipv4, ipv6 } = await resolveDNS(hostName, !enableIPv6);
     const addrs = [
         hostName,
-        'www.speedtest.net',
+        'www.deepseek.com',
         ...ipv4,
         ...ipv6.map((ip: string) => `[${ip}]`),
         ...cleanIPs
