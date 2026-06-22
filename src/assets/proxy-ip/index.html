@@ -1,39 +1,194 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BPB Panel v__VERSION__</title>
+    <title>Apaser Network • Proxy IPs</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=content_copy&display=block" />
-    __STYLE__
+    <style>
+        :root {
+            --bg-primary: #0a0f1c;
+            --bg-secondary: #131a2b;
+            --bg-card: #1a2236;
+            --bg-input: #0f1525;
+            --border-color: #2a3450;
+            --accent: #4f8cff;
+            --accent-glow: rgba(79, 140, 255, 0.3);
+            --text-primary: #eef3ff;
+            --text-secondary: #a0b0d0;
+            --text-muted: #60708c;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f1c40f;
+            --shadow: 0 8px 32px rgba(0,0,0,0.3);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.25s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            background-image: radial-gradient(circle at 30% 0%, rgba(79, 140, 255, 0.08) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 100%, rgba(46, 204, 113, 0.05) 0%, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+        }
+
+        h1 {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(135deg, #4f8cff, #7b68ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        h1 img.icon {
+            height: 2.2rem;
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+            border-radius: 10px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(8px);
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        thead {
+            background: var(--bg-input);
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 1.2rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            transition: background var(--transition);
+        }
+
+        tbody tr:hover td {
+            background: var(--bg-card);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Loading and empty states */
+        .loading, .empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 3rem !important;
+            font-style: italic;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        .country-flag {
+            margin-right: 0.4em;
+        }
+
+        .proxy-ip {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            th, td {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
     <h1>
-        <img class="icon" src="/favicon.ico" alt="BPB Logo"> BPB Panel <span id="panel-version"
-            style="font-size: smaller;">
-            v__VERSION__
-        </span>
+        <img class="icon" src="/favicon.ico" alt="Apaser Network Logo"> 
+        Apaser Network
     </h1>
-    <table id="geo-table">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Proxy IP</th>
-                <th>Country</th>
-                <th>City</th>
-                <th>ISP</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td colspan="5">Loading...</td>
-            </tr>
-        </tbody>
-    </table>
+
+    <div class="container">
+        <table id="geo-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Proxy IP</th>
+                    <th>Country</th>
+                    <th>City</th>
+                    <th>ISP</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="5" class="loading">Loading proxy IP data</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
     <script type="module" defer>
         import { polyfillCountryFlagEmojis } from "https://cdn.skypack.dev/country-flag-emoji-polyfill";
@@ -41,5 +196,4 @@
     </script>
     <script>__SCRIPT__</script>
 </body>
-
 </html>
